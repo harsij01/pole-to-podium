@@ -22,3 +22,7 @@ race_data <- results |>
     finished = !is.na(position),
     places_gained = grid - positionOrder
   )
+
+# Sanity checks
+nrow(results) == nrow(race_data)
+race_data |> count(grid == 0) # no of pit lane starts
