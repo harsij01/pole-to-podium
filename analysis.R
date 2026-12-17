@@ -1,4 +1,5 @@
 library(tidyverse)
+library(ggplot2)
 
 clean <- read_csv("data/clean_results.csv")
 
@@ -10,3 +11,7 @@ dir.create("figures", showWarnings = FALSE)
 # Calculate the Spearman rank correlation between grid and positionOrder
 cor(modern$grid, modern$positionOrder, method = "spearman") # 0.574567
 
+plot <- ggplot(modern, aes(grid, positionOrder)) +
+  geom_jitter(alpha = 0.1, width = 0.3, height = 0.3) +
+  geom_smooth(method = "lm", se = FALSE, colour = "red") +
+  labs(title = "Grid position vs. finishing position (2000 onward)", x = "Grid position", y = "Finishing position")
