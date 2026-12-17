@@ -26,3 +26,10 @@ race_data <- results |>
 # Sanity checks
 nrow(results) == nrow(race_data)
 race_data |> count(grid == 0) # no of pit lane starts
+
+# Remove rows with pit lane starts
+clean <- race_data |>
+  filter(grid > 0) |>
+  select(raceId, year, round, race_name, circuit_name, country, driverId, 
+         constructorId, grid, positionOrder, position, finished, status,
+         places_gained, points)
