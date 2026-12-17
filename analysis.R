@@ -15,3 +15,5 @@ plot <- ggplot(modern, aes(grid, positionOrder)) +
   geom_jitter(alpha = 0.1, width = 0.3, height = 0.3) +
   geom_smooth(method = "lm", se = FALSE, colour = "red") +
   labs(title = "Grid position vs. finishing position (2000 onward)", x = "Grid position", y = "Finishing position")
+
+ggsave("figures/01_scatter.png", width = 7, height = 5)
