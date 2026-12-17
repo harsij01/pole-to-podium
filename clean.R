@@ -33,3 +33,5 @@ clean <- race_data |>
   select(raceId, year, round, race_name, circuit_name, country, driverId, 
          constructorId, grid, positionOrder, position, finished, status,
          places_gained, points)
+
+write_csv(clean, "data/clean_results.csv")
