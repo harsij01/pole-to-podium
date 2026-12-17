@@ -24,8 +24,8 @@ race_data <- results |>
   )
 
 # Sanity checks
-nrow(results) == nrow(race_data)
-race_data |> count(grid == 0) # no of pit lane starts
+nrow(results) == nrow(race_data) # TRUE
+race_data |> count(grid == 0) # no of pit lane starts (FALSE - 25121, TRUE - 1638)
 
 # Remove rows with pit lane starts
 clean <- race_data |>
