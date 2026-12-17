@@ -6,3 +6,19 @@ results <- read_csv("data/results.csv", na = na_codes)
 races <- read_csv("data/races.csv", na = na_codes)
 circuits <- read_csv("data/circuits.csv", na = na_codes)
 status <- read_csv("data/status.csv", na = na_codes)
+
+# Join the four tables
+race_data <- results |>
+  left_join(
+    races |> select(raceId, year, round, circuitId, race_name = name),
+    by = "raceId"
+  ) |>
+  left_join(
+    circuits |> select(circuitId, circuit_name = name, country),
+    by = "circuitId"
+  ) |>
+  left_join(status, by = "statusId") |>
+  mutate(
+    finished = !is.na(position),
+    places_gained = grid - positionOrder
+  )
