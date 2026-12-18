@@ -64,3 +64,5 @@ year_plot <- ggplot(by_year, aes(year, rho)) +
   geom_point() +
   labs(title = "How strongly has grid influenced the results over time?", x = "Season", 
        y = "Spearman correlation")
+
+ggsave("figures/05_cor_by_year.png", plot = year_plot, width = 7, height = 5)
