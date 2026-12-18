@@ -58,3 +58,9 @@ by_year <- clean |>
   filter(year >= 1990, grid <= 20) |>
   group_by(year) |>
   summarise(rho = cor(grid, positionOrder, method = "spearman"))
+
+year_plot <- ggplot(by_year, aes(year, rho)) +
+  geom_line() +
+  geom_point() +
+  labs(title = "How strongly has grid influenced the results over time?", x = "Season", 
+       y = "Spearman correlation")
