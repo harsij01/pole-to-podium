@@ -1,7 +1,7 @@
 library(tidyverse)
 library(ggplot2)
 
-clean <- read_csv("data/clean_results.csv")
+clean <- read_csv("data-raw/clean_results.csv")
 
 # Data after 2000 with normal size grid
 modern <- clean |> filter(year >= 2000, grid <= 20)
@@ -62,7 +62,7 @@ by_year <- clean |>
 year_plot <- ggplot(by_year, aes(year, rho)) +
   geom_line() +
   geom_point() +
-  labs(title = "How strongly has grid influenced the results over time?", x = "Season", 
+  labs(title = "How strongly has grid influenced the results over time?", x = "Season",
        y = "Spearman correlation")
 
 ggsave("figures/05_cor_by_year.png", plot = year_plot, width = 7, height = 5)
