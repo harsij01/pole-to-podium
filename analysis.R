@@ -11,7 +11,7 @@ dir.create("figures", showWarnings = FALSE)
 # Calculate the Spearman rank correlation between grid and positionOrder
 cor(modern$grid, modern$positionOrder, method = "spearman") # 0.574567
 
-plot <- ggplot(modern, aes(grid, positionOrder)) +
+scatter_plot <- ggplot(modern, aes(grid, positionOrder)) +
   geom_jitter(alpha = 0.1, width = 0.3, height = 0.3) +
   geom_smooth(method = "lm", se = FALSE, colour = "red") +
   labs(title = "Grid position vs. finishing position (2000 onward)", x = "Grid position", y = "Finishing position")
@@ -19,10 +19,15 @@ plot <- ggplot(modern, aes(grid, positionOrder)) +
 ggsave("figures/01_scatter.png", width = 7, height = 5)
 
 by_slot <- modern |>
-  filter(grid <= 10) |>
   group_by(grid) |>
   summarise(
     n = n(),
     win_rate = mean(positionOrder == 1),
     podium_rate = mean(positionOrder <= 3)
   )
+
+win_rate_plot <- ggplot(by_slot, aes(factor(grid), win_rate)) +
+  geom_col() +
+  scale_y_continuous(labels = scales::percent) +
+  labs(title = "Win probability by starting position", x = "Grid position", y = "Win rate")
+
