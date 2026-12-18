@@ -17,3 +17,12 @@ plot <- ggplot(modern, aes(grid, positionOrder)) +
   labs(title = "Grid position vs. finishing position (2000 onward)", x = "Grid position", y = "Finishing position")
 
 ggsave("figures/01_scatter.png", width = 7, height = 5)
+
+by_slot <- modern |>
+  filter(grid <= 10) |>
+  group_by(grid) |>
+  summarise(
+    n = n(),
+    win_rate = mean(positionOrder == 1),
+    podium_rate = mean(positionOrder <= 3)
+  )
