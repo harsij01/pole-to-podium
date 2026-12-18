@@ -16,7 +16,7 @@ scatter_plot <- ggplot(modern, aes(grid, positionOrder)) +
   geom_smooth(method = "lm", se = FALSE, colour = "red") +
   labs(title = "Grid position vs. finishing position (2000 onward)", x = "Grid position", y = "Finishing position")
 
-ggsave("figures/01_scatter.png", width = 7, height = 5)
+ggsave("figures/01_scatter.png", plot = scatter_plot, width = 7, height = 5)
 
 by_slot <- modern |>
   group_by(grid) |>
@@ -31,3 +31,4 @@ win_rate_plot <- ggplot(by_slot, aes(factor(grid), win_rate)) +
   scale_y_continuous(labels = scales::percent) +
   labs(title = "Win probability by starting position", x = "Grid position", y = "Win rate")
 
+ggsave("figures/02_win_rate.png", plot = win_rate_plot, width = 7, height = 5)
