@@ -50,3 +50,5 @@ gain <- modern |>
 gain_plot <- ggplot(gain, aes(grid, avg_gain)) +
   geom_col() +
   labs(title = "Average places gained by starting slot (finishers only)", x = "Grid position", y = "Places gained")
+
+ggsave("figures/04_places_gained.png", plot = gain_plot, width = 7, height = 5)
