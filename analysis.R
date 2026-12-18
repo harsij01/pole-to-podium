@@ -18,6 +18,7 @@ scatter_plot <- ggplot(modern, aes(grid, positionOrder)) +
 
 ggsave("figures/01_scatter.png", plot = scatter_plot, width = 7, height = 5)
 
+# Win and podium rate by grid slot
 by_slot <- modern |>
   group_by(grid) |>
   summarise(
@@ -39,3 +40,9 @@ podium_rate_plot <- ggplot(by_slot, aes(factor(grid), podium_rate)) +
   labs(title = "Podium probability by starting position", x = "Grid position", y = "Podium rate")
 
 ggsave("figures/03_podium_rate.png", plot = podium_rate_plot, width = 7, height = 5)
+
+# Places gained
+gain <- modern |>
+  filter(finished) |>
+  group_by(grid) |>
+  summarise(avg_gain = mean(places_gained))
