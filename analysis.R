@@ -32,3 +32,10 @@ win_rate_plot <- ggplot(by_slot, aes(factor(grid), win_rate)) +
   labs(title = "Win probability by starting position", x = "Grid position", y = "Win rate")
 
 ggsave("figures/02_win_rate.png", plot = win_rate_plot, width = 7, height = 5)
+
+podium_rate_plot <- ggplot(by_slot, aes(factor(grid), podium_rate)) +
+  geom_col() +
+  scale_y_continuous(labels = scales::percent) +
+  labs(title = "Podium probability by starting position", x = "Grid position", y = "Podium rate")
+
+ggsave("figures/03_podium_rate.png", plot = podium_rate_plot, width = 7, height = 5)
