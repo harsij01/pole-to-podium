@@ -1,3 +1,5 @@
+library(testthat)
+
 make_tables <- function() {
   list(
     results = data.frame(
@@ -22,7 +24,7 @@ test_that("pit-lane starters are dropped by default", {
 
 test_that("places gined is grid minus finishing position", {
   out <- run_clean(make_tables())
-  exect_equal(out$places_gained, c(-1, 1))
+  expect_equal(out$places_gained, c(-1, 1))
 })
 
 test_that("finished flag is FALSE when position is missing", {
