@@ -17,6 +17,6 @@ plot_grid_vs_finish <- function(data, max_grid = 20) {
 
   ggplot2::ggplot(data, ggplot2::aes(x = .data$grid, y = .data$positionOrder)) +
     ggplot2::geom_jitter(alpha = 0.1, width = 0.3, height = 0.3) +
-    ggplot2::geom_smooth(method = "lm", formula = y - x, se = FALSE, colour = "red") +
+    ggplot2::geom_smooth(method = "lm", formula = y ~ x, se = FALSE, colour = "red") +
     ggplot2::labs(title = "Grid position vs. finishing position", x = "Grid position", y = "Finishing position")
 }
