@@ -17,7 +17,7 @@ clean_f1_results <- function(results, races, circuits, status, min_year = NULL, 
   missing_cols <- setdiff(needed, names(results))
 
   if (length(missing_cols) > 0) {
-    stop("'results' is missing columns: ", paste(missing_cols, collapse = " ", call = FALSE))
+    stop("'results' is missing columns: ", paste(missing_cols, collapse = ", ", call = FALSE))
   }
 
   race_info <- dplyr::select(races, "raceId", "year", "round", "circuitId", race_name = "name")
