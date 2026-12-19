@@ -1,5 +1,3 @@
-library(testthat)
-
 make_tables <- function() {
   list(
     results = data.frame(

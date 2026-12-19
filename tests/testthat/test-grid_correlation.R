@@ -1,5 +1,3 @@
-library(testthat)
-
 test_that("perfect agreement gives 1", {
   df <- data.frame(grid = 1:5, positionOrder = 1:5)
   expect_equal(grid_correlation(df), 1)

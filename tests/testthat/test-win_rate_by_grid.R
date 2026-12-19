@@ -1,5 +1,3 @@
-library(testthat)
-
 df <- data.frame(grid = c(1, 1, 2, 2), positionOrder = c(1, 5, 2, 1))
 
 test_that("win and podium rates are computed correctly", {
