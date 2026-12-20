@@ -64,6 +64,13 @@ the time.
 rare but not impossible.
 - ADD A LINE ABOUT THE TREND OVER TIME IF YOU ANALYSED IT.
 
+## Design choices
+
+- Drivers who started from the pit lane (`grid == 0`) are dropped by default, because `0` is not a real grid 
+position.
+- The main analysis uses races from 2000 onward, when grid sizes and reliability were more comparable.
+- `positionOrder` is used as the finishing position because it is defined for every driver, including retirements.
+
 ## Testing 
 
 ```r
