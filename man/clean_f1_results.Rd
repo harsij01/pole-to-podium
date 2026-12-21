@@ -32,3 +32,11 @@ A data frame with one row per driver per race.
 \description{
 Joins the race results to race, circuit and status information and adds a \code{finished} flag and a \code{places_gained} column
 }
+\examples{
+results <- data.frame(raceId = 1, driverId = 1:2, constructorId = 1:2, grid = c(1, 2), positionOrder = c(2, 1),
+                      position = c(2, 1), statusId = 1, points = c(18, 25))
+races <- data.frame(raceId = 1, year = 2020, round = 1, circuitId = 1, name = "Test GP")
+circuits <- data.frame(circuitId = 1, name = "Test Circuit", country = "UK")
+status <- data.frame(statusId = 1, status = "Finished")
+clean_f1_results(results, races, circuits, status)
+}

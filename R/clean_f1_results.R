@@ -11,6 +11,14 @@
 #'
 #' @return A data frame with one row per driver per race.
 #' @export
+#'
+#' @examples
+#' results <- data.frame(raceId = 1, driverId = 1:2, constructorId = 1:2, grid = c(1, 2), positionOrder = c(2, 1),
+#'                       position = c(2, 1), statusId = 1, points = c(18, 25))
+#' races <- data.frame(raceId = 1, year = 2020, round = 1, circuitId = 1, name = "Test GP")
+#' circuits <- data.frame(circuitId = 1, name = "Test Circuit", country = "UK")
+#' status <- data.frame(statusId = 1, status = "Finished")
+#' clean_f1_results(results, races, circuits, status)
 
 clean_f1_results <- function(results, races, circuits, status, min_year = NULL, drop_pit_lane = TRUE) {
   needed <- c("raceId", "driverId", "constructorId", "grid", "positionOrder", "position", "statusId", "points")

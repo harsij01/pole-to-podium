@@ -5,6 +5,10 @@
 #'
 #' @return A data frame with one row per grid slot and coulmns `grid`, `n`, `win_rate` and `podium_rate`.
 #' @export
+#'
+#' @examples
+#' df <- data.frame(grid = c(1, 1, 2, 2), positionOrder = c(1, 3, 2, 1))
+#' win_rate_by_grid(df)
 
 win_rate_by_grid <- function(data, max_grid = 10) {
   required <- c("grid", "positionOrder")

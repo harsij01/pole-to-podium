@@ -5,6 +5,10 @@
 #'
 #' @return A ggplot object.
 #' @export
+#'
+#' @examples
+#' df <- data.frame(grid = 1:10, positionOrder = c(2, 1, 3, 5, 4, 7, 6, 9, 8, 10))
+#' plot_grid_vs_finish(df)
 
 plot_grid_vs_finish <- function(data, max_grid = 20) {
   required  <- c("grid", "positionOrder")

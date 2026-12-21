@@ -17,3 +17,7 @@ A ggplot object.
 \description{
 Scatter plot of grid position against finishing position
 }
+\examples{
+df <- data.frame(grid = 1:10, positionOrder = c(2, 1, 3, 5, 4, 7, 6, 9, 8, 10))
+plot_grid_vs_finish(df)
+}

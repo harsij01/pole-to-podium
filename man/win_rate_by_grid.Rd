@@ -17,3 +17,7 @@ A data frame with one row per grid slot and coulmns \code{grid}, \code{n}, \code
 \description{
 Win and podium rate by starting position
 }
+\examples{
+df <- data.frame(grid = c(1, 1, 2, 2), positionOrder = c(1, 3, 2, 1))
+win_rate_by_grid(df)
+}

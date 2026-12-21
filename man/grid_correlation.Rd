@@ -17,3 +17,6 @@ A single number between -1 and 1.
 \description{
 Correlation between grid position and finishing position
 }
+\examples{
+grid_correlation(data.frame(grid = 1:5, positionOrder = 1:5))
+}
