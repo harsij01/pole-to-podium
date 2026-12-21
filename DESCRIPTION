@@ -6,8 +6,8 @@ Authors@R:
 Description: Tools for cleaning Formula 1 race results and measuring how strongly starting grid position predicts 
         finishing position. Includes functions to join raw results tables, compute rank correlations, calculate win 
         and podium rates by grid slot, and plot grid position against result. 
-        Video: https://youtu.be/lrQ6kv-N96Y
 License: MIT + file LICENSE
+URL: https://github.com/harsij01/pole-to-podium, https://youtu.be/lrQ6kv-N96Y
 Config/roxygen2/version: 8.1.2
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
