@@ -8,6 +8,14 @@
 \description{
 Tools for cleaning Formula 1 race results and measuring how strongly starting grid position predicts finishing position. Includes functions to join raw results tables, compute rank correlations, calculate win and podium rates by grid slot, and plot grid position against result.
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/harsij01/pole-to-podium}
+  \item \url{https://youtu.be/lrQ6kv-N96Y}
+}
+
+}
 \author{
 \strong{Maintainer}: Harsini J \email{harsinij6530@gmail.com}
 
